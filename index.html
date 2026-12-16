@@ -212,12 +212,12 @@ body.dark .bottom-bar{background:#0F2A4A;border-color:#1E4A7A}
       <b style="font-size:14px">📝 Data Pembeli</b><br><br>
       <input id="buyerName" placeholder="Nama Kamu">
       <input id="buyerWA" placeholder="Nomor WA Kamu (contoh 0831...)">
-      <select id="payMethod"><option value="QRIS">Bayar via QRIS</option><option value="DANA">Bayar via DANA</option><option value="Transfer Bank">Transfer Bank</option><option value="Pulsa">Pulsa</option></select>
+      <select id="payMethod"><option value="Nomor">Bayar via Nomor Dana</option><option value="DANA">Belum Tersedia</option><option value="Belum Tersedia">Belum Tersedia</option><option value="Pulsa">Pulsa</option></select>
       <button class="order" onclick="placeOrder()">Buat Pesanan Sekarang</button>
       <p style="font-size:11px;color:#666;margin-top:8px;text-align:center">Setelah klik, pesanan langsung tercatat di web. Admin akan hubungi kamu untuk kirim produk & QR pembayaran.</p>
     </div>
     <div class="success-box" id="successBox">
-      <h3>✅ Pesanan Berhasil!</h3>
+      <h3>✅ Pesanan Berhasil! Nomer Dana Admin(083190804793)</h3>
       <p style="font-size:13px;margin:8px 0">Order ID: <b id="orderId"></b></p>
       <p style="font-size:12px" id="orderDetail"></p>
       <p style="font-size:12px;margin-top:8px">Screenshot halaman ini & kirim ke admin buat proses cepat ya!</p>
@@ -311,4 +311,4 @@ function sendOrderToWA(){
 renderCart();
 </script>
 </body>
-</html
+  </html> 
