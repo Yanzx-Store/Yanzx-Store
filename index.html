@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanzx Store - One Piece Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#EAF4FF;color:#0A2A4D;transition:.3s;padding-bottom:80px}
+body.dark{background:#071426;color:#EAF4FF}
+body.dark .card,body.dark .panel-card,body.dark .white-bg{background:#0F2A4A!important;color:#EAF4FF;border-color:#1E4A7A!important}
+body.dark .card p,body.dark .section-head p{color:#A8C4E0}
+body.dark nav{background:rgba(7,20,38,.92)}
+body.dark .search-box{background:#0F2A4A;border-color:#1E4A7A;color:#fff}
+body.dark .search-box input{color:#fff}
+a{text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;box-shadow:0 4px 20px rgba(0,80,180,.12)}
+.logo{font-family:'Bangers',cursive;font-size:30px;letter-spacing:2px;color:#0B5ED7}.logo span{color:#FFB703}
+.nav-right{display:flex;gap:8px;align-items:center}
+.mode-btn{width:38px;height:38px;border-radius:50%;border:1px solid #D6E8FF;background:#fff;cursor:pointer;font-size:16px}
+.nav-btn{background:#0B5ED7;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:12px}
+.hero{padding:120px 5% 30px;background:linear-gradient(180deg,#0B5ED7 0%,#2A9DFF 55%,#EAF4FF 100%);color:#fff;text-align:center}
+.hero-flex{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.hero-flex img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:5px solid #FFD60A}
+.hero h1{font-family:'Bangers',cursive;font-size:56px;letter-spacing:3px;line-height:.9;text-align:left}.hero h1 span{color:#FFD60A;-webkit-text-stroke:1.5px #fff}
+.hero p{margin:14px auto;max-width:600px;font-size:14px;text-align:left}
+.badge{display:inline-block;background:#fff;color:#0B5ED7;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px;margin-bottom:12px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-white{background:#fff;color:#0B5ED7;padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px}
+.btn-yellow{background:#FFC107;color:#0A2A4D;padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px}
+.btn-tele{background:#229ED9;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:10px 16px;border-radius:14px}.stat b{display:block}
+.search-wrap{position:sticky;top:62px;z-index:90;background:rgba(234,244,255,.95);padding:12px 5%}
+.search-box{display:flex;gap:8px;background:#fff;border:1px solid #D6E8FF;border-radius:999px;padding:8px 8px 8px 16px;align-items:center;max-width:900px;margin:0 auto}
+.search-box input{flex:1;border:none;outline:none;font-size:14px;background:transparent}
+.search-box button{background:#0B5ED7;color:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.filter-btn{border:1px solid #0B5ED7;background:#fff;color:#0B5ED7;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.filter-btn.active{background:#0B5ED7;color:#fff}
+.section{padding:30px 5%}.section-head{margin-bottom:16px}.section-head h2{font-size:24px}.section-head h2 span{color:#0B5ED7}.section-head p{font-size:12px;color:#5A7A9E}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #D6E8FF;border-radius:20px;padding:16px;position:relative}.card.hide{display:none}
+.card .icon{width:44px;height:44px;border-radius:12px;background:#EAF4FF;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+.card h3{font-size:14px;min-height:36px}.card p{font-size:11px;color:#6B8AA8;margin:6px 0 10px}.price{font-weight:800;color:#0B5ED7;font-size:14px}
+.order{display:block;text-align:center;background:#0B5ED7;color:#fff;padding:9px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}.order.yellow{background:#FFC107;color:#0A2A4D}
+.tag{position:absolute;top:12px;right:12px;background:#FFEB3B;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px}
+.panel-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.panel-card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #D6E8FF}
+.panel-head{padding:16px;color:#fff}.public{background:linear-gradient(90deg,#0B5ED7,#2A9DFF)}.private{background:linear-gradient(90deg,#0A2A4D,#0B5ED7)}.python{background:linear-gradient(90deg,#FFB703,#FF8A00)}
+.panel-list{padding:14px}.row{display:flex;justify-content:space-between;padding:9px 6px;border-bottom:1px dashed #E2EEFF;font-size:13px}.row b{color:#0B5ED7}
+.kelebihan{background:#0A2A4D;color:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.kelebihan h2{grid-column:1/-1;font-size:22px}.kelebihan h2 span{color:#FFD60A}
+.k-item{background:rgba(255,255,255,.1);padding:12px;border-radius:14px;font-size:13px}.k-item b{display:block;color:#FFD60A}
+.contact-box{background:#fff;border:2px dashed #0B5ED7;border-radius:22px;padding:20px;text-align:center}.contact-box h2{font-size:22px}.contact-box h2 span{color:#0B5ED7}
+.contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;padding:26px 5% 20px;color:#6B8AA8;font-size:12px}
+/* === BOTTOM BAR 4 TOMBOL === */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid #D6E8FF;display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -5px 20px rgba(0,0,0,.08)}
+body.dark .bottom-bar{background:#0F2A4A;border-color:#1E4A7A}
+.bottom-bar a,.bottom-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:none;cursor:pointer;font-size:11px;font-weight:800;color:#fff;text-align:center;line-height:1.2}
+.bottom-bar .b-wa{background:#25D366}
+.bottom-bar .b-tele1{background:#229ED9}
+.bottom-bar .b-tele2{background:#0B5ED7}
+.bottom-bar .b-help{background:#FF8A00;position:relative}
+.bottom-bar .b-help span{position:absolute;top:-4px;right:8px;background:#FF3B30;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.bottom-bar .ico{font-size:20px}
+/* === CHAT WA STYLE - KANAN === */
+.chat-box{position:fixed;bottom:80px;right:12px;z-index:101;width:350px;max-width:calc(100vw - 24px);height:520px;max-height:75vh;background:#ECE5DD;border-radius:16px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.35);display:none;flex-direction:column}
+.chat-box.open{display:flex}
+.chat-header{background:#075E54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.chat-header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff}
+.chat-header .info{flex:1}.chat-header .info b{font-size:14px;display:block}.chat-header .info small{font-size:11px;color:#D9FDD3}
+.chat-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.4}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.out{background:#D9FDD3;align-self:flex-end;border-top-right-radius:2px}
+.msg small{display:block;text-align:right;font-size:10px;color:#667781;margin-top:4px}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#F0F2F5}
+.quick-btn{background:#fff;border:1px solid #D9D9D9;padding:6px 10px;border-radius:999px;font-size:11px;cursor:pointer}
+.chat-input{display:flex;gap:8px;padding:8px;background:#F0F2F5;align-items:center}
+.chat-input input{flex:1;border:none;outline:none;padding:11px 14px;border-radius:999px;font-size:13px}
+.chat-send{width:42px;height:42px;border-radius:50%;background:#00A884;color:#fff;border:none;font-size:18px;cursor:pointer}
+@media(max-width:600px){.hero h1{font-size:42px;text-align:center}.hero p{text-align:center}.hero-flex img{width:140px;height:140px}.kelebihan{grid-template-columns:1fr}.bottom-bar a,.bottom-bar button{font-size:10px}.chat-box{right:12px;bottom:78px}}
+</style>
+</head>
+<body>
+
+<nav><div class="logo">YANZX <span>STORE</span></div><div class="nav-right"><button class="mode-btn" onclick="toggleMode()" id="modeBtn">🌙</button><a class="nav-btn" href="https://wa.me/6283190804793" target="_blank">Order</a></div></nav>
+
+<header class="hero">
+<div class="badge">⚓ ONE PIECE EDITION • BLUE & WHITE • TERPERCAYA</div>
+<div class="hero-flex">
+<img src="https://static.wikia.nocookie.net/onepiece/images/6/6d/Monkey_D._Luffy_Anime_Post_Timeskip_Infobox.png" alt="Luffy">
+<div><h1>YANZX <span>STORE</span><br>NAKAMA SHOP</h1><p>Menyediakan berbagai Barang, Script, Base Game, Panel, Ubot, Funct & Nomor WA. Fast Respon, Amanah, Garansi!</p>
+<div class="hero-btns"><a class="btn-white" href="#katalog">🔥 Lihat Katalog</a><a class="btn-yellow" href="https://wa.me/6283190804793" target="_blank">💬 WA 0831-9080-4793</a><a class="btn-tele" href="https://t.me/YnzZz8" target="_blank">✈️ @YnzZz8</a></div></div>
+</div>
+<div class="stats"><div class="stat"><b>1000+</b><small>Member Ubot</small></div><div class="stat"><b>30 Hari</b><small>Garansi Panel</small></div><div class="stat"><b>25/7</b><small>Panel Aktif</small></div><div class="stat"><b>100%</b><small>Diurus</small></div></div>
+</header>
+
+<div class="search-wrap" id="katalog"><div class="search-box"><span>🔍</span><input id="searchInput" placeholder="Cari: panel, sc bot, base one piece, funct..." oninput="doSearch()"><button onclick="doSearch()">Cari</button></div>
+<div class="filters">
+<button class="filter-btn active" onclick="filterCat('all',this)">Semua</button><button class="filter-btn" onclick="filterCat('apk',this)">📱 APK</button><button class="filter-btn" onclick="filterCat('script',this)">💻 Script</button><button class="filter-btn" onclick="filterCat('base',this)">🎮 Base</button><button class="filter-btn" onclick="filterCat('nomor',this)">📞 Nomor WA</button><button class="filter-btn" onclick="filterCat('gift',this)">🎁 Gift</button><button class="filter-btn" onclick="filterCat('panel',this)">🛡️ Panel</button><button class="filter-btn" onclick="filterCat('ubot',this)">✨ Ubot</button><button class="filter-btn" onclick="filterCat('funct',this)">💥 Funct</button>
+</div><p id="notFound" style="text-align:center;display:none;margin-top:10px;font-size:13px">😢 Ga ketemu, chat admin aja!</p></div>
+
+<section class="section" data-cat="apk"><div class="section-head"><h2>📱 Per <span>APK</span></h2><p>APK Premium & Mod Terbaik</p></div><div class="grid">
+<div class="card" data-name="apk x far"><span class="tag">HOT</span><div class="icon">📦</div><h3>Apk X Far</h3><div class="price">Chat Admin</div><a class="order" href="https://wa.me/6283190804793?text=Halo%20mau%20order%20Apk%20X%20Far">Order</a></div>
+<div class="card" data-name="apk syam"><div class="icon">⚔️</div><h3>Apk Syam</h3><div class="price">Chat Admin</div><a class="order" href="https://wa.me/6283190804793?text=Halo%20mau%20order%20Apk%20Syam">Order</a></div>
+<div class="card" data-name="apk manta x"><div class="icon">🐉</div><h3>Apk Manta'X</h3><div class="price">Chat Admin</div><a class="order" href="https://wa.me/6283190804793?text=Halo%20mau%20order%20Manta%20X">Order</a></div>
+<div class="card" data-name="apk badak wa"><div class="icon">🦏</div><h3>Apk Badak WA</h3><div class="price">Chat Admin</div><a class="order" href="https://wa.me/6283190804793?text=Halo%20mau%20order%20Badak%20WA">Order</a></div>
+<div class="card" data-name="apk dumny 2k"><div class="icon">💣</div><h3>Apk (Dumny) 2k</h3><div class="price">Rp 2.000</div><a class="order yellow" href="https://wa.me/6283190804793?text=Halo%20mau%20order%20Dumny%202k">Order</a></div>
+<div class="card" data-name="apk lain"><div class="icon">➕</div><h3>Dan Lain-Lain</h3><div class="price">Tanya Admin</div><a class="order" href="https://wa.me/6283190804793">Tanya</a></div>
+</div></section>
+
+<section class="section white-bg" data-cat="script" style="background:#fff"><div class="section-head"><h2>💻 Script <span>Premium</span></h2><p>12+ SC READY</p></div><div class="grid">
+<div class="card" data-name="sc bot wa"><div class="icon">🤖</div><h3>Sc Bot WA</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Bot%20WA">Order</a></div>
+<div class="card" data-name="sc via wa"><div class="icon">📲</div><h3>Sc Via WA</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Via%20WA">Order</a></div>
+<div class="card" data-name="sc ubot telegram"><div class="icon">✈️</div><h3>Sc Ubot Telegram</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Ubot%20Telegram">Order</a></div>
+<div class="card" data-name="sc jpm"><div class="icon">📢</div><h3>Sc Jpm</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Jpm">Order</a></div>
+<div class="card" data-name="sc push kontak"><div class="icon">📞</div><h3>Sc Push Kontak</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Push%20Kontak">Order</a></div>
+<div class="card" data-name="sc auto order"><div class="icon">🛒</div><h3>Sc Auto Order</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Auto%20Order">Order</a></div>
+<div class="card" data-name="sc bot suntik"><div class="icon">💉</div><h3>Sc A Bot Suntik</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Bot%20Suntik">Order</a></div>
+<div class="card" data-name="sc bot build via telegram"><div class="icon">🛠️</div><h3>Sc Bot Build Via Telegram</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Bot%20Build">Order</a></div>
+<div class="card" data-name="sc fix merah"><div class="icon">🔴</div><h3>Sc Fix Merah</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Fix%20Merah">Order</a></div>
+<div class="card" data-name="sc auto rename"><div class="icon">✏️</div><h3>Sc Auto Rename</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Auto%20Rename">Order</a></div>
+<div class="card" data-name="sc order panel"><div class="icon">🎛️</div><h3>Sc Order Panel</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Order%20Panel">Order</a></div>
+<div class="card" data-name="sc monitor vvip"><div class="icon">👑</div><h3>Sc Monitor VVIP</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Sc%20Monitor%20VVIP">Order</a></div>
+</div></section>
+
+<section class="section" data-cat="base"><div class="section-head"><h2>🎮 Base Game <span>Gabut</span></h2><p>13+ BASE READY</p></div><div class="grid">
+<div class="card" data-name="base x far"><h3>Base X Far</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20X%20Far">Order</a></div>
+<div class="card" data-name="base oxva"><h3>Base Oxva</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Oxva">Order</a></div>
+<div class="card" data-name="base oxva private"><span class="tag">PRIVATE</span><h3>Base Oxva Private</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Oxva%20Private">Order</a></div>
+<div class="card" data-name="base parapam"><h3>Base Parapam</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Parapam">Order</a></div>
+<div class="card" data-name="base nailong"><h3>Base Nailong</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Nailong">Order</a></div>
+<div class="card" data-name="base darkverse"><h3>Base Darkverse</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Darkverse">Order</a></div>
+<div class="card" data-name="base mclaren"><h3>Base MClaren</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20MClaren">Order</a></div>
+<div class="card" data-name="base astral"><h3>Base Astral</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Astral">Order</a></div>
+<div class="card" data-name="base dorax"><h3>Base Dorax</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Dorax">Order</a></div>
+<div class="card" data-name="base queen"><h3>Base Queen</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20Queen">Order</a></div>
+<div class="card" data-name="base one piece v1"><span class="tag">ONE PIECE</span><h3>Base One Piece v1</h3><a class="order yellow" href="https://wa.me/6283190804793?text=Order%20Base%20One%20Piece%20v1">Order</a></div>
+<div class="card" data-name="base trasvloid"><h3>Base TrasVloid</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20TrasVloid">Order</a></div>
+<div class="card" data-name="base x force"><h3>Base X Force</h3><a class="order" href="https://wa.me/6283190804793?text=Order%20Base%20X%20Force">Order</a></div>
+</div></section>
+
+<section class="section white-bg" data-cat="nomor gift" style="background:#fff"><div class="section-head"><h2>📞 Nomor <span>WA</span> & 🎁 Gift Telegram</h2></div><div class="grid">
+<div class="card" data-name="nomor wa indo fresh"><div class="icon">🇮🇩</div><h3>Nomer WA Indo Fresh</h3><div class="price">Rp 5.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Nomor%20WA%20Fresh">Order</a></div>
+<div class="card" data-name="nomor wa indo diemin sv"><div class="icon">💤</div><h3>Nomer WA Diemin / SV</h3><div class="price">Tanya Admin</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Nomor%20WA%20Diemin">Order</a></div>
+<div class="card" data-name="nomor wa luar"><div class="icon">🌍</div><h3>Nomer WA Luar</h3><div class="price">Rp 7.000 - 200.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Nomor%20WA%20Luar">Order</a></div>
+<div class="card" data-name="gift beruang telegram"><div class="icon">🧸</div><h3>Gift Beruang Telegram</h3><div class="price">Rp 5.000</div><a class="order yellow" href="https://wa.me/6283190804793?text=Order%20Gift%20Beruang">Order</a></div>
+<div class="card" data-name="gift mawar telegram"><div class="icon">🌹</div><h3>Gift Mawar Telegram</h3><div class="price">Rp 5.000</div><a class="order yellow" href="https://wa.me/6283190804793?text=Order%20Gift%20Mawar">Order</a></div>
+<div class="card" data-name="gift telegram lain 100k"><div class="icon">🎁</div><h3>Gift Lainnya Sampai 100k+</h3><div class="price">Sampai 100k+</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Gift%20Telegram">Lihat Gift</a></div>
+</div></section>
+
+<section class="section" data-cat="panel"><div class="section-head"><h2>🛡️ Panel <span>Pterodactyl Legal</span></h2></div><div class="panel-wrap">
+<div class="panel-card"><div class="panel-head public"><h3>Panel Public</h3><p>Spek R32C6 • Garansi 30 Hari</p></div><div class="panel-list"><div class="row"><span>RAM 3GB</span><b>Rp 6.000</b></div><div class="row"><span>RAM 4GB</span><b>Rp 7.000</b></div><div class="row"><span>RAM 5GB</span><b>Rp 8.000</b></div><div class="row"><span>RAM 6GB</span><b>Rp 9.000</b></div><div class="row"><span>RAM 7GB</span><b>Rp 10.500</b></div><div class="row"><span>RAM 8GB</span><b>Rp 12.000</b></div><div class="row"><span>RAM Unlimited</span><b>Rp 15.000</b></div><a class="order" href="https://wa.me/6283190804793?text=Order%20Panel%20Public">Order Public</a></div></div>
+<div class="panel-card"><div class="panel-head private"><h3>Panel Privat</h3><p>Spek R32C8</p></div><div class="panel-list"><div class="row"><span>RAM 3GB</span><b>Rp 7.000</b></div><div class="row"><span>RAM 4GB</span><b>Rp 8.000</b></div><div class="row"><span>RAM 5GB</span><b>Rp 9.000</b></div><div class="row"><span>RAM 6GB</span><b>Rp 10.000</b></div><div class="row"><span>RAM 7GB</span><b>Rp 10.500</b></div><div class="row"><span>RAM 8GB</span><b>Rp 13.000</b></div><div class="row"><span>RAM Unlimited</span><b>Rp 20.000</b></div><a class="order" href="https://wa.me/6283190804793?text=Order%20Panel%20Privat">Order Privat</a></div></div>
+<div class="panel-card"><div class="panel-head python"><h3>Panel Python</h3><p>Khusus Python</p></div><div class="panel-list"><div class="row"><span>RAM 3GB</span><b>Rp 5.000</b></div><div class="row"><span>RAM 4GB</span><b>Rp 6.000</b></div><div class="row"><span>RAM 5GB</span><b>Rp 7.000</b></div><div class="row"><span>RAM 6GB</span><b>Rp 8.000</b></div><div class="row"><span>RAM 7GB</span><b>Rp 9.000</b></div><div class="row"><span>RAM 8GB</span><b>Rp 10.000</b></div><div class="row"><span>RAM 9GB</span><b>Rp 11.000</b></div><a class="order yellow" href="https://wa.me/6283190804793?text=Order%20Panel%20Python">Order Python</a></div></div>
+</div>
+<div style="height:14px"></div>
+<div class="kelebihan"><h2>Kenapa Panel Kami? <span>Kece Banget!</span></h2><div class="k-item"><b>1. Anti Colong Script</b>Script lo aman 100%</div><div class="k-item"><b>2. Anti Intip Panel</b>Panel lo private</div><div class="k-item"><b>3. Anti Mokad</b>Panel stabil</div><div class="k-item"><b>4. Aktif 25/7</b>Online terus</div><div class="k-item"><b>5. Garansi 30 Hari</b>Klaim gampang</div><div class="k-item"><b>6. Spek Gahar</b>Public R32C6, Privat R32C8</div><div class="k-item"><b>7. Anti Delay</b>Ngebut, no lemot</div><div class="k-item"><b>8. Support Fast</b>Admin fast respon</div></div></section>
+
+<section class="section white-bg" data-cat="ubot" style="background:#fff"><div class="section-head"><h2>✨ Ubot <span>Meymel</span> Via Telegram</h2><p>Member 1rb+</p></div><div class="grid">
+<div class="card" data-name="ubot meymel premium"><span class="tag">PREMIUM</span><div class="icon">👑</div><h3>Role Premium</h3><div class="price">Rp 7.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Ubot%20Meymel%20Premium">Order</a></div>
+<div class="card" data-name="ubot meymel reseller"><span class="tag">RESELLER</span><div class="icon">💎</div><h3>Role Reseller</h3><div class="price">Rp 15.000</div><a class="order yellow" href="https://wa.me/6283190804793?text=Order%20Ubot%20Meymel%20Reseller">Order</a></div>
+</div><div style="background:#EAF4FF;border-radius:16px;padding:16px;margin-top:12px;font-size:13px;line-height:1.8"><b>Kelebihan Ubot Meymel:</b><br>✅ Bisa Foto Live ✅ Create Capcut Pro ✅ Create Bstation Prem ✅ Create Meitu Prem ✅ Create AM Prem Dan Apk Lainnya ✅ Jaga GB ✅ Member 1rb+ ✅ 100% Di Urus</div></section>
+
+<section class="section" data-cat="funct"><div class="section-head"><h2>💥 Funct <span>Premium</span></h2><p>Per Funct Cuma 3k!</p></div><div class="grid">
+<div class="card" data-name="funct inv delay maker"><div class="icon">⏳</div><h3>Funct Inv Delay Maker</h3><div class="price">Rp 3.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Funct%20Inv%20Delay">Order</a></div>
+<div class="card" data-name="funct freeze andro ios"><div class="icon">🧊</div><h3>Funct Freeze Andro & iOS</h3><div class="price">Rp 3.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Funct%20Freeze">Order</a></div>
+<div class="card" data-name="funct callforce"><div class="icon">📞</div><h3>Funct Callforce</h3><div class="price">Rp 3.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Funct%20Callforce">Order</a></div>
+<div class="card" data-name="funct ui new"><div class="icon">🆕</div><h3>Funct UI New</h3><div class="price">Rp 3.000</div><a class="order" href="https://wa.me/6283190804793?text=Order%20Funct%20UI%20New">Order</a></div>
+<div class="card" data-name="funct lain"><div class="icon">➕</div><h3>Masih Banyak Funct Lainnya</h3><div class="price">Rp 3.000</div><a class="order yellow" href="https://wa.me/6283190804793?text=Mau%20lihat%20list%20Funct">Lihat Semua</a></div>
+</div></section>
+
+<section class="section"><div class="contact-box"><h2>📞 Hubungi <span>Admin Yanzx</span></h2><p style="font-size:13px;margin-top:6px">Fast respon, langsung chat aja!</p><div class="contact-btns"><a class="btn-yellow" style="padding:13px 22px;border-radius:999px;font-weight:800" href="https://wa.me/6283190804793" target="_blank">💬 WA: 0831-9080-4793</a><a class="btn-tele" href="https://t.me/YnzZz8" target="_blank">✈️ Tele Utama: @YnzZz8</a><a class="btn-white" style="border:1px solid #0B5ED7" href="https://t.me/Yanzx8" target="_blank">✈️ Tele Kedua: @Yanzx8</a></div></div></section>
+
+<footer><b style="font-family:'Bangers',cursive;font-size:22px;color:#0B5ED7;letter-spacing:2px">YANZX STORE</b><br>© 2026 Yanzx Store • WA 0831-9080-4793 • Tele @YnzZz8 & @Yanzx8</footer>
+
+<!-- CHAT BOX ALA WA - TANPA TITIK 3 -->
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <img src="https://static.wikia.nocookie.net/onepiece/images/6/6d/Monkey_D._Luffy_Anime_Post_Timeskip_Infobox.png">
+    <div class="info"><b>Yanzx Store 🏴‍☠️</b><small>● Online - Balas Cepat</small></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg in">Halo kak! Selamat datang di <b>Yanzx Store</b> 👋<br>Mau order apa hari ini? Panel, Script, Base, atau Funct?<small>Yanzx • Sekarang</small></div>
+    <div class="msg in">Ketik aja di bawah, nanti admin (gue sendiri) yang bales langsung di WA ya! 😁<small>Yanzx • Sekarang</small></div>
+  </div>
+  <div class="chat-quick">
+    <button class="quick-btn" onclick="quickChat('Mau order Panel')">🛡️ Order Panel</button>
+    <button class="quick-btn" onclick="quickChat('Mau order Script')">💻 Order Script</button>
+    <button class="quick-btn" onclick="quickChat('Mau tanya harga')">💰 Tanya Harga</button>
+    <button class="quick-btn" onclick="quickChat('Mau order Funct 3k')">💥 Funct 3k</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- BOTTOM BAR 4 TOMBOL SEBARIS -->
+<div class="bottom-bar">
+  <a class="b-wa" href="https://wa.me/6283190804793" target="_blank"><span class="ico">💬</span>Kontak WA</a>
+  <a class="b-tele1" href="https://t.me/YnzZz8" target="_blank"><span class="ico">✈️</span>Tele Utama</a>
+  <a class="b-tele2" href="https://t.me/Yanzx8" target="_blank"><span class="ico">✈️</span>Tele Kedua</a>
+  <button class="b-help" onclick="toggleChat()"><span>1</span><span class="ico">❓</span>Bantuan</button>
+</div>
+
+<script>
+let currentCat='all';
+function toggleMode(){document.body.classList.toggle('dark');document.getElementById('modeBtn').innerText=document.body.classList.contains('dark')?'☀️':'🌙';}
+function filterCat(cat,btn){currentCat=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');doSearch();}
+function doSearch(){let q=document.getElementById('searchInput').value.toLowerCase();let found=0;document.querySelectorAll('.section').forEach(sec=>{let cat=sec.getAttribute('data-cat')||'';let showSec=currentCat==='all'||cat.includes(currentCat);let any=false;sec.querySelectorAll('.card').forEach(card=>{let name=card.getAttribute('data-name')||card.innerText.toLowerCase();let match=name.includes(q)&&showSec;card.classList.toggle('hide',!match);if(match){any=true;found++}});sec.style.display=any?'':'none';});document.getElementById('notFound').style.display=found===0?'block':'none';}
+function toggleChat(){document.getElementById('chatBox').classList.toggle('open');}
+function quickChat(text){document.getElementById('chatInput').value=text;sendChat();}
+function sendChat(){
+  let input=document.getElementById('chatInput');let text=input.value.trim();if(!text) return;
+  let body=document.getElementById('chatBody');
+  let time=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  body.innerHTML+='<div class="msg out">'+text+'<small>Kamu • '+time+'</small></div>';
+  input.value='';body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    body.innerHTML+='<div class="msg in">Siap kak! Pesan lo <b>"'+text+'"</b> udah gue terima. 🙏<br><br>Klik tombol di bawah biar langsung nyambung ke WA gue ya, gue yang bales langsung!<br><br><a href="https://wa.me/6283190804793?text='+encodeURIComponent('Halo min, '+text)+'" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;margin-top:6px">💬 Lanjut Chat di WA</a><small>Yanzx • '+time+'</small></div>';
+    body.scrollTop=body.scrollHeight;
+  },900);
+}
+</script>
+</body>
+</html>
