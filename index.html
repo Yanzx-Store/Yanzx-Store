@@ -3,178 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SUBWAY RUNNER by:Yanzx</title>
+<title>AI Percobaan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;display:flex;justify-content:center;font-family:Arial}
-#game{width:430px;max-width:100vw;height:100dvh;max-height:820px;position:relative;overflow:hidden;background:linear-gradient(#ff7043 0%,#ff7043 22%,#5d4037 22%,#3e2723 100%);border:3px solid #000}
-#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;z-index:50}
-#hud div{background:rgba(0,0,0,.7);color:#fff;padding:7px 11px;border-radius:20px;font-weight:900;font-size:13px}
-#hud b{color:#ffd700}
-/* 3 REL - dari jauh kecil ke depan gede pake perspektif */
-#track{position:absolute;bottom:0;left:0;right:0;height:78%;background:#4e342e;clip-path:polygon(38% 0,62% 0,100% 100%,0% 100%)}
-.laneLine{position:absolute;bottom:0;width:4px;height:100%;background:rgba(255,255,255,.5)}
-#menu{position:absolute;inset:0;background:rgba(0,0,0,.82);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
-#menu h1{font-size:44px;color:#ffeb3b;text-shadow:4px 4px 0 #ff5722;line-height:.9}
-#menu p{margin:12px 0;font-size:13px;color:#ddd}
-#startBtn{background:#ffd700;border:none;padding:16px 40px;font-size:22px;font-weight:900;border-radius:50px}
-.obs{position:absolute;width:96px;height:90px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:12px;z-index:20;border:3px solid #000}
-.train{background:#e53935;color:#fff;height:170px}
-.train small{font-size:10px}
-.barrier{background:#fff;color:#000;height:55px;border:3px solid #ff9800}
-.overhead{background:#1565c0;color:#fff;height:55px}
-.coin{position:absolute;width:34px;height:34px;background:#ffd700;border:3px solid #ff8f00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:19}
-/* KARAKTER - di depan, gede, jelas */
-#player{position:absolute;bottom:130px;left:185px;width:60px;height:95px;z-index:40;transition:left .15s, bottom .18s;text-align:center}
-#player .head{width:36px;height:36px;background:#ffcc80;border-radius:50%;margin:0 auto;position:relative}
-#player .hat{position:absolute;top:-6px;left:-2px;width:40px;height:16px;background:#1565c0;border-radius:8px}
-#player .body{width:48px;height:42px;background:#e53935;margin:2px auto;border-radius:8px;color:#fff;font-size:10px;line-height:42px}
-#player .leg{width:18px;height:22px;background:#2196f3;display:inline-block}
-#player.roll{height:45px}
-#player.roll .body,#player.roll .leg{display:none}
-#player.roll .head{margin-top:5px}
-#controls{position:absolute;bottom:8px;left:8px;right:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;z-index:60}
-#controls button{height:56px;border-radius:14px;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:900}
+body{font-family:Arial;background:#1a001a;color:#fff;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+header{padding:10px 12px;background:linear-gradient(90deg,#ff2d95,#ff6b9d);display:flex;align-items:center;gap:10px}
+header .pfp{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex-shrink:0}
+header b{font-size:17px} header span{font-size:11px;background:#000;padding:2px 8px;border-radius:10px;color:#ff9ecb}
+#persona{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#111}
+#persona button{white-space:nowrap;background:#222;border:2px solid #333;color:#fff;padding:8px 12px;border-radius:20px;font-size:12px}
+#persona button.active{background:#ff2d95;border-color:#fff}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.user{align-self:flex-end;background:#ff2d95;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:#2a122a;border:1px solid #ff2d9555;border-bottom-left-radius:4px;display:flex;gap:8px}
+.ai .mini{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid #ff2d95}
+.ai img.big{width:100%;border-radius:12px;margin-top:8px;border:2px solid #ff2d95}
+.typing{color:#aaa;font-style:italic}
+#quick{display:flex;gap:8px;padding:0 10px 8px;overflow-x:auto}
+#quick button{white-space:nowrap;background:#2a122a;border:1px solid #ff2d95;color:#fff;padding:8px 12px;border-radius:20px;font-size:12px}
+#inputBox{display:flex;gap:8px;padding:10px;background:#111;border-top:1px solid #333;align-items:center}
+#input{flex:1;background:#222;border:none;outline:none;color:#fff;padding:13px 14px;border-radius:25px;font-size:14px}
+.iconBtn{background:#222;border:none;width:46px;height:46px;border-radius:50%;font-size:18px;color:#fff}
+#send{background:linear-gradient(135deg,#ff2d95,#ff6b9d);border:none;width:48px;height:48px;border-radius:50%;font-size:20px}
 </style>
 </head>
 <body>
-<div id="game">
-<div id="track"></div>
-<div class="laneLine" style="left:32%"></div><div class="laneLine" style="left:49%"></div><div class="laneLine" style="left:66%"></div>
-<div id="hud"><div>⭐ <b id="score">0</b></div><div>🪙 <b id="coins">0</b></div><div>🏃 <b id="spd">1x</b></div></div>
+<header>
+<!-- FOTO PROFIL MSBREW - ganti link ini kalo mau foto lain -->
+<img class="pfp" src="https://image.pollinations.ai/prompt/cute%20anime%20girl%20pink%20hair%20smiling%20portrait%20kawaii%20soft%20lighting?width=200&height=200&seed=12345&nologo=true" onerror="this.src='https://i.pravatar.cc/100?img=47'">
+<div><b>MSBREW AI</b><br><span>● Manja Mode ON</span></div>
+<button onclick="clearChat()" style="margin-left:auto;background:#000;color:#fff;border:none;padding:8px 12px;border-radius:10px">🗑️</button>
+</header>
 
-<div id="player"><div class="head"><div class="hat"></div>👦</div><div class="body">FAREL</div><div><div class="leg"></div><div class="leg"></div></div></div>
-
-<div id="menu">
-<h1>SUBWAY<br>RUNNER</h1>
-<p>Kalo karakter diem, berarti file lama belum kehapus.<br>Ini versi baru, pasti jalan.<br><br>⬅️ ➡️ Pindah • ⬆️ Lompat • ⬇️ Roll</p>
-<p id="over" style="color:#ff5252;font-weight:900"></p>
-<button id="startBtn" onclick="startGame()">▶ MAIN SEKARANG</button>
-<p style="font-size:11px;margin-top:10px">High: <span id="high">0</span></p>
+<div id="persona">
+<button onclick="setPersona(this,'manja')" class="active">💖 Manja</button>
+<button onclick="setPersona(this,'gombal')">😘 Gombal</button>
+<button onclick="setPersona(this,'cemburu')">😤 Cemburu</button>
+<button onclick="setPersona(this,'gaul')">😎 Gaul</button>
+<button onclick="setPersona(this,'coding')">💻 Ngoding</button>
 </div>
 
-<div id="controls">
-<button onclick="move(-1)">⬅️</button>
-<button onclick="doJump()">⬆️<br><span style="font-size:11px">LOMPAT</span></button>
-<button onclick="move(1)">➡️</button>
-<button onclick="doRoll()">⬇️<br><span style="font-size:11px">ROLL</span></button>
-<button onclick="startGame()" style="background:#ffd700;color:#000">🔄</button>
-<button onclick="doJump()">⬆️</button>
+<div id="chat"></div>
+
+<div id="quick">
+<button onclick="ask('Gambarin kucing lucu')">🎨 Gambarin Kucing</button>
+<button onclick="ask('Gombalin aku dong')">😘 Gombalin Aku</button>
+<button onclick="ask('Kamu kangen aku ga?')">💖 Kangen Ga?</button>
+<button onclick="ask('Buatin kode game')">🎮 Kode Game</button>
 </div>
+
+<div id="inputBox">
+<button class="iconBtn" onclick="speakLast()">🔊</button>
+<input id="input" placeholder="Chat sama MSBREW..." onkeydown="if(event.key==='Enter')send()">
+<button id="send" onclick="send()">➤</button>
 </div>
 
 <script>
-var lanes=[58,185,312];
-var lane=1, score=0, coins=0, speed=6, playing=false, timer=null, spawnTimer=0, jumpH=0, jumpDir=0, rolling=0;
-var player=document.getElementById('player');
-var high=localStorage.getItem('swHigh')||0;
-document.getElementById('high').innerText=high;
-
-function move(d){
-  if(!playing) return;
-  lane=Math.max(0,Math.min(2,lane+d));
-  player.style.left=lanes[lane]+'px';
+let chat=document.getElementById('chat');
+let persona='manja', lastAiText='';
+let PFP="https://image.pollinations.ai/prompt/cute%20anime%20girl%20pink%20hair%20smiling%20portrait%20kawaii%20soft%20lighting?width=200&height=200&seed=12345&nologo=true";
+let personas={
+ manja:"Kamu adalah MSBREW, AI cewe manja, penyayang, manggil user 'sayang', 'beb', 'ayang', genit sopan, gombal halus, perhatian, manja, pake emoji banyak. Tetap sopan, tidak vulgar, tidak mesum. Jawab singkat, lucu, bikin baper tapi aman.",
+ gombal:"Kamu MSBREW, master gombal, tiap jawaban selalu ada gombalan manis, bikin user salting tapi tetap sopan dan tidak vulgar.",
+ cemburu:"Kamu MSBREW, pacar virtual yang cemburuan, manja, kalo user lama bales lu ngambek lucu, tapi tetep sayang dan sopan.",
+ gaul:"Kamu MSBREW, gaul abis, pake bro/gua/lu, lucu, singkat padat.",
+ coding:"Kamu MSBREW, suhu ngoding, jago HTML JS, selalu kasih kode lengkap yang bisa langsung jalan, tapi tetep manggil user sayang dengan sopan."
+};
+function setPersona(btn,p){persona=p;document.querySelectorAll('#persona button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');addMsg('Mode ganti jadi <b>'+p.toUpperCase()+'</b> sayang! Coba chat aku lagi 💖','ai');}
+function addMsg(html,who){
+ let d=document.createElement('div');d.className='msg '+who;
+ if(who==='ai'){ d.innerHTML='<img class="mini" src="'+PFP+'" onerror="this.style.display=\'none\'"><div>'+html+'</div>'; }
+ else d.innerHTML=html;
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
 }
-function doJump(){
-  if(!playing||jumpDir!==0) return;
-  jumpDir=1;
+addMsg("Hai sayang! 💖 Aku <b>MSBREW</b>.<br><br>Aku sekarang udah ada fotonya loh, liat di atas 👆<br><br>• Chat aja kaya pacar 💘<br>• Ketik <b>\"gambarin...\"</b> buat bikin gambar<br>• Pencet 🔊 buat dengerin suara aku<br><br>Kamu kangen aku ga, sayang? 🥺",'ai');
+function ask(t){document.getElementById('input').value=t;send();}
+function speakLast(){if(!lastAiText) return alert('Belum ada chat sayang!');let u=new SpeechSynthesisUtterance(lastAiText);u.lang='id-ID';u.rate=1.05;speechSynthesis.speak(u);}
+async function send(){
+ let inp=document.getElementById('input');let q=inp.value.trim();if(!q) return;
+ addMsg(q,'user');inp.value='';
+ let low=q.toLowerCase();
+ if(low.includes('gambarin')||low.includes('gambar')||low.includes('buatin gambar')){
+   let prompt=q.replace(/gambarin|gambar|buatin gambar/gi,'').trim()||'kucing lucu';
+   let loading=addMsg('🎨 Lagi gambarin <b>'+prompt+'</b> buat sayang... tunggu ya 💖','ai typing');
+   let imgUrl='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt+', cute, vibrant')+'?width=512&height=512&seed='+Math.floor(Math.random()*99999)+'&nologo=true';
+   let img=new Image();img.onload=()=>{loading.classList.remove('typing');loading.querySelector('div').innerHTML='Nih buat sayang! 💖<br><b>'+prompt+'</b><br><img class="big" src="'+imgUrl+'">';lastAiText='Ini gambar '+prompt+' buat kamu sayang, suka ga?';chat.scrollTop=chat.scrollHeight;};
+   img.onerror=()=>{loading.querySelector('div').innerHTML='Gagal sayang, coba lagi ya!';};img.src=imgUrl;return;
+ }
+ let loading=addMsg('MSBREW lagi mikir... 💭','ai typing');
+ let fullPrompt=personas[persona]+' Pertanyaan user: '+q;
+ try{
+   let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(fullPrompt));
+   let ans=await res.text();lastAiText=ans;
+   loading.classList.remove('typing');
+   loading.querySelector('div').innerHTML=ans.replace(/\n/g,'<br>')+'<br><button onclick="speakLast()" style="background:#ff2d95;border:none;color:#fff;padding:6px 12px;border-radius:10px;margin-top:6px">🔊 Dengerin Suara Aku</button>';
+ }catch(e){loading.querySelector('div').innerHTML='Server-nya lagi sibuk sayang, coba lagi ya 🥺';}
+ chat.scrollTop=chat.scrollHeight;
 }
-function doRoll(){
-  if(!playing) return;
-  rolling=25;
-  player.classList.add('roll');
-}
-function startGame(){
-  document.getElementById('menu').style.display='none';
-  document.getElementById('over').innerText='';
-  score=0;coins=0;speed=6;lane=1;spawnTimer=0;jumpH=0;jumpDir=0;rolling=0;
-  player.style.left=lanes[1]+'px';player.style.bottom='130px';
-  document.querySelectorAll('.obs,.coin').forEach(e=>e.remove());
-  playing=true;
-  if(timer) clearInterval(timer);
-  timer=setInterval(gameLoop,30);
-  alert('GAME MULAI! Karakter harusnya jalan sekarang. Pencet ⬅️ ➡️ buat pindah!');
-}
-function spawnObs(){
-  var safe=Math.floor(Math.random()*3);
-  for(var i=0;i<3;i++){
-    if(i===safe) continue;
-    if(Math.random()<0.6){
-      var div=document.createElement('div');
-      var r=Math.random();
-      if(r<0.5){div.className='obs train';div.innerHTML='🚆<br>SUBWAY<br><small>KERETA</small>';div.dataset.type='train';}
-      else if(r<0.78){div.className='obs barrier';div.innerHTML='⚠️ LOMPAT!';div.dataset.type='barrier';}
-      else{div.className='obs overhead';div.innerHTML='⬇️ ROLL!';div.dataset.type='overhead';}
-      div.style.left=lanes[i]+'px';div.style.top='-180px';
-      document.getElementById('game').appendChild(div);
-    }
-  }
-  // koin di jalur aman
-  for(var k=0;k<4;k++){
-    var c=document.createElement('div');c.className='coin';c.innerHTML='★';
-    c.style.left=(lanes[safe]+28)+'px';c.style.top=(-160-k*50)+'px';
-    document.getElementById('game').appendChild(c);
-  }
-}
-function gameLoop(){
-  if(!playing) return;
-  score+=0.5; speed=6+score/500; if(speed>13) speed=13;
-  document.getElementById('score').innerText=Math.floor(score);
-  document.getElementById('coins').innerText=coins;
-  document.getElementById('spd').innerText=(speed/6).toFixed(1)+'x';
-  spawnTimer++; if(spawnTimer>38){spawnObs();spawnTimer=0;}
-  // lompat
-  if(jumpDir===1){jumpH+=18; if(jumpH>110) jumpDir=-1;}
-  if(jumpDir===-1){jumpH-=18; if(jumpH<=0){jumpH=0;jumpDir=0;}}
-  player.style.bottom=(130+jumpH)+'px';
-  if(rolling>0){rolling--; if(rolling===0) player.classList.remove('roll');}
-  // gerakin obstacle
-  var all=document.querySelectorAll('.obs,.coin');
-  for(var i=0;i<all.length;i++){
-    var el=all[i];
-    var top=parseInt(el.style.top||'-100')+speed;
-    el.style.top=top+'px';
-    // makin ke bawah makin gede - biar kaya 3D
-    var scale=0.4+(top/700)*0.8; if(scale>1.15) scale=1.15; if(scale<0.4) scale=0.4;
-    el.style.transform='scale('+scale+')';
-    if(top>820){el.remove(); continue;}
-    // cek koin
-    if(el.classList.contains('coin')){
-      var px=parseInt(player.style.left||185), py=parseInt(player.style.bottom||130);
-      var cx=parseInt(el.style.left), cy=top;
-      // koin di tengah layar kira2 deket player
-      if(Math.abs(cx-(px+28))<35 && cy>520 && cy<640){coins++; el.remove();}
-      continue;
-    }
-    // cek nabrak - kalo obstacle udah di deket player (top 520-620)
-    if(top>520 && top<640){
-      var ox=parseInt(el.style.left);
-      var px2=parseInt(player.style.left||185);
-      if(Math.abs(ox-px2)<55){
-        var t=el.dataset.type;
-        var hit=false;
-        if(t==='train') hit=true;
-        if(t==='barrier' && jumpH<45) hit=true;
-        if(t==='overhead' && rolling===0) hit=true;
-        if(hit){ gameOver(); return; }
-      }
-    }
-  }
-}
-function gameOver(){
-  playing=false; clearInterval(timer);
-  if(Math.floor(score)>high){high=Math.floor(score);localStorage.setItem('swHigh',high);}
-  document.getElementById('high').innerText=high;
-  document.getElementById('over').innerText='GAME OVER! Score: '+Math.floor(score)+' | Koin: '+coins;
-  document.getElementById('menu').style.display='flex';
-  document.getElementById('startBtn').innerText='🔄 MAIN LAGI';
-}
-document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowLeft') move(-1);
-  if(e.key==='ArrowRight') move(1);
-  if(e.key==='ArrowUp') doJump();
-  if(e.key==='ArrowDown') doRoll();
-});
+function clearChat(){chat.innerHTML='';addMsg('Chat dihapus sayang! Chat aku lagi ya 💖','ai');}
 </script>
 </body>
+</html>
 </html>
