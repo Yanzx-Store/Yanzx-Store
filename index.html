@@ -3,200 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SUBWAY RUNNER by: Yanzx</title>
+<title>SUBWAY RUNNER by:Yanzx</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;font-family:Arial,sans-serif;overflow:hidden}
-#wrap{max-width:430px;margin:0 auto;height:100dvh;position:relative;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-#hud{position:absolute;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
-#hud div{background:rgba(0,0,0,.65);color:#fff;padding:7px 12px;border-radius:20px;font-weight:900;font-size:13px;border:2px solid rgba(255,255,255,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;display:flex;justify-content:center;font-family:Arial}
+#game{width:430px;max-width:100vw;height:100dvh;max-height:820px;position:relative;overflow:hidden;background:linear-gradient(#ff7043 0%,#ff7043 22%,#5d4037 22%,#3e2723 100%);border:3px solid #000}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;z-index:50}
+#hud div{background:rgba(0,0,0,.7);color:#fff;padding:7px 11px;border-radius:20px;font-weight:900;font-size:13px}
 #hud b{color:#ffd700}
-#power{position:absolute;top:52px;left:10px;background:#ff4081;color:#fff;padding:5px 10px;border-radius:15px;font-weight:900;font-size:12px;display:none;z-index:5}
-#menu{position:absolute;inset:0;background:linear-gradient(180deg,#0d47a1 0%,#ff5722 55%,#3e2723 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:10;text-align:center;padding:20px}
-#menu h1{font-size:48px;line-height:.85;color:#ffeb3b;text-shadow:5px 5px 0 #e65100,-2px -2px 0 #000;transform:rotate(-3deg)}
-#menu h1 span{color:#fff;font-size:32px}
-#menu p{margin:12px 0;color:#fff;font-size:13px;line-height:1.5;text-shadow:1px 1px 0 #000}
-#startBtn{background:#ffd700;color:#000;border:none;padding:16px 42px;font-size:22px;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 6px 0 #b88600}
-#controls{position:absolute;bottom:10px;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 10px;z-index:6}
-#controls button{height:56px;border-radius:16px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font-size:20px;font-weight:900}
-#controls button:active{background:#ffd700;color:#000}
-#hoverBtn{background:#00e5ff!important;color:#000!important}
+/* 3 REL - dari jauh kecil ke depan gede pake perspektif */
+#track{position:absolute;bottom:0;left:0;right:0;height:78%;background:#4e342e;clip-path:polygon(38% 0,62% 0,100% 100%,0% 100%)}
+.laneLine{position:absolute;bottom:0;width:4px;height:100%;background:rgba(255,255,255,.5)}
+#menu{position:absolute;inset:0;background:rgba(0,0,0,.82);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#menu h1{font-size:44px;color:#ffeb3b;text-shadow:4px 4px 0 #ff5722;line-height:.9}
+#menu p{margin:12px 0;font-size:13px;color:#ddd}
+#startBtn{background:#ffd700;border:none;padding:16px 40px;font-size:22px;font-weight:900;border-radius:50px}
+.obs{position:absolute;width:96px;height:90px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:12px;z-index:20;border:3px solid #000}
+.train{background:#e53935;color:#fff;height:170px}
+.train small{font-size:10px}
+.barrier{background:#fff;color:#000;height:55px;border:3px solid #ff9800}
+.overhead{background:#1565c0;color:#fff;height:55px}
+.coin{position:absolute;width:34px;height:34px;background:#ffd700;border:3px solid #ff8f00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:19}
+/* KARAKTER - di depan, gede, jelas */
+#player{position:absolute;bottom:130px;left:185px;width:60px;height:95px;z-index:40;transition:left .15s, bottom .18s;text-align:center}
+#player .head{width:36px;height:36px;background:#ffcc80;border-radius:50%;margin:0 auto;position:relative}
+#player .hat{position:absolute;top:-6px;left:-2px;width:40px;height:16px;background:#1565c0;border-radius:8px}
+#player .body{width:48px;height:42px;background:#e53935;margin:2px auto;border-radius:8px;color:#fff;font-size:10px;line-height:42px}
+#player .leg{width:18px;height:22px;background:#2196f3;display:inline-block}
+#player.roll{height:45px}
+#player.roll .body,#player.roll .leg{display:none}
+#player.roll .head{margin-top:5px}
+#controls{position:absolute;bottom:8px;left:8px;right:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;z-index:60}
+#controls button{height:56px;border-radius:14px;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:900}
 </style>
 </head>
 <body>
-<div id="wrap">
-<canvas id="g" width="430" height="760"></canvas>
-<div id="hud"><div>⭐ <b id="score">0</b></div><div>🪙 <b id="coins">0</b></div><div>🏃 <b id="spd">1x</b></div><div>🏆 <b id="high2">0</b></div></div>
-<div id="power">🧲 MAGNET AKTIF!</div>
-<div id="menu">
-<h1>SUBWAY<br><span>RUNNER by: Yanzx</span></h1>
-<p>🔊 Suara ON • 🛹 Hoverboard • 👮 Polisi Ngejar<br>⬅️ ➡️ Pindah • ⬆️ Lompat • ⬇️ Roll<br>Ambil 🛹 = Kebal Nabrak 5 Detik!</p>
-<p id="over" style="display:none;color:#ff5252;font-weight:900"></p>
-<button id="startBtn">▶ MAIN - 95%</button>
-<p style="font-size:11px">High: <b id="high">0</b> • Swipe / Keyboard bisa</p>
-</div>
-<div id="controls">
-<button id="leftBtn">⬅️</button>
-<button id="jumpBtn">⬆️</button>
-<button id="rightBtn">➡️</button>
-<button id="hoverBtn">🛹 HOVER</button>
-<button id="rollBtn">⬇️ ROLL</button>
-<button onclick="document.getElementById('startBtn').click()">🔄</button>
-</div>
-</div>
-<script>
-const cv=document.getElementById('g'),ctx=cv.getContext('2d');
-const W=430,H=760,CX=215,HORIZON=205;
-let playing=false,score=0,coins=0,distSpeed=0.55,frame=0,high=+(localStorage.getItem('swHigh')||0),hover=0,magnet=0,shake=0;
-document.getElementById('high').textContent=high;document.getElementById('high2').textContent=high;
-// SUARA pake WebAudio - gak perlu file
-let AC=null;function beep(f,d,t='square',v=0.08){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-function sCoin(){beep(1200,0.08,'sine',0.12);setTimeout(()=>beep(1800,0.1,'sine',0.12),60);}
-function sJump(){beep(400,0.12,'square',0.06);setTimeout(()=>beep(700,0.12,'square',0.06),60);}
-function sCrash(){beep(150,0.4,'sawtooth',0.15);}
-function sHover(){beep(800,0.2,'triangle',0.1);}
+<div id="game">
+<div id="track"></div>
+<div class="laneLine" style="left:32%"></div><div class="laneLine" style="left:49%"></div><div class="laneLine" style="left:66%"></div>
+<div id="hud"><div>⭐ <b id="score">0</b></div><div>🪙 <b id="coins">0</b></div><div>🏃 <b id="spd">1x</b></div></div>
 
-let player={lane:1,px:1,jump:0,vy:0,rolling:0,run:0};
-let objs=[],coinsArr=[],powers=[];
-function proj(lane,dist){let s=Math.max(0,Math.min(1,1-dist/115));let scale=Math.pow(s,1.6)*0.9+0.08;let x=CX+(lane-1)*175*scale;let y=HORIZON+(H-140-HORIZON)*Math.pow(s,1.7);return {x,y,scale,s};}
-function reset(){score=0;coins=0;distSpeed=0.55;objs=[];coinsArr=[];powers=[];hover=0;magnet=0;player={lane:1,px:1,jump:0,vy:0,rolling:0,run:0};}
-function spawn(){
-  let safe=Math.floor(Math.random()*3);
-  [0,1,2].filter(l=>l!==safe).forEach(l=>{if(Math.random()<0.68){let r=Math.random();let kind=r<0.5?'train':(r<0.78?'barrier':'overhead');objs.push({lane:l,dist:115,kind});}});
-  let cl=Math.floor(Math.random()*3);for(let i=0;i<5;i++)coinsArr.push({lane:cl,dist:115+i*6});
-  if(Math.random()<0.22) powers.push({lane:safe,dist:115,kind:Math.random()<0.5?'hover':'magnet'});
+<div id="player"><div class="head"><div class="hat"></div>👦</div><div class="body">FAREL</div><div><div class="leg"></div><div class="leg"></div></div></div>
+
+<div id="menu">
+<h1>SUBWAY<br>RUNNER</h1>
+<p>Kalo karakter diem, berarti file lama belum kehapus.<br>Ini versi baru, pasti jalan.<br><br>⬅️ ➡️ Pindah • ⬆️ Lompat • ⬇️ Roll</p>
+<p id="over" style="color:#ff5252;font-weight:900"></p>
+<button id="startBtn" onclick="startGame()">▶ MAIN SEKARANG</button>
+<p style="font-size:11px;margin-top:10px">High: <span id="high">0</span></p>
+</div>
+
+<div id="controls">
+<button onclick="move(-1)">⬅️</button>
+<button onclick="doJump()">⬆️<br><span style="font-size:11px">LOMPAT</span></button>
+<button onclick="move(1)">➡️</button>
+<button onclick="doRoll()">⬇️<br><span style="font-size:11px">ROLL</span></button>
+<button onclick="startGame()" style="background:#ffd700;color:#000">🔄</button>
+<button onclick="doJump()">⬆️</button>
+</div>
+</div>
+
+<script>
+var lanes=[58,185,312];
+var lane=1, score=0, coins=0, speed=6, playing=false, timer=null, spawnTimer=0, jumpH=0, jumpDir=0, rolling=0;
+var player=document.getElementById('player');
+var high=localStorage.getItem('swHigh')||0;
+document.getElementById('high').innerText=high;
+
+function move(d){
+  if(!playing) return;
+  lane=Math.max(0,Math.min(2,lane+d));
+  player.style.left=lanes[lane]+'px';
 }
-function move(d){if(!playing)return;player.lane=Math.max(0,Math.min(2,player.lane+d));beep(300,0.05,'square',0.04);}
-function jump(){if(!playing||player.jump>0)return;player.vy=-14;player.rolling=0;sJump();}
-function roll(){if(!playing)return;player.rolling=30;player.jump=0;player.vy=0;}
-function drawScene(){
-  let grd=ctx.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#1565c0');grd.addColorStop(0.25,'#ff8a65');grd.addColorStop(0.32,'#4e342e');grd.addColorStop(1,'#212121');
-  ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
-  // gedung kota jauh
-  ctx.fillStyle='rgba(0,0,0,.25)';
-  for(let i=0;i<9;i++){let h=40+((i*37)%70);ctx.fillRect(i*48-10,HORIZON-h,38,h);}
-  ctx.fillStyle='#ffd54f';ctx.beginPath();ctx.arc(365,65,28,0,7);ctx.fill();
-  // dinding terowongan oren kaya asli
-  ctx.fillStyle='#ff6d00';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(CX-55,HORIZON);ctx.lineTo(CX-110,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#e65100';ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(CX+55,HORIZON);ctx.lineTo(CX+110,H);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
-  // lampu terowongan
-  for(let d=110;d>0;d-=12){let p=proj(0,d);ctx.fillStyle='#fff59d';ctx.fillRect(12,p.y,14,6);ctx.fillRect(W-26,p.y,14,6);}
-  // rel 3 jalur
-  for(let lane=0;lane<3;lane++){
-    let pf=proj(lane,115),pn=proj(lane,0);
-    ctx.fillStyle=lane===1?'#607d8b':'#546e7a';
-    ctx.beginPath();ctx.moveTo(pf.x-22*pf.scale,pf.y);ctx.lineTo(pf.x+22*pf.scale,pf.y);ctx.lineTo(pn.x+80,pn.y);ctx.lineTo(pn.x-80,pn.y);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#37474f';for(let d=110;d>0;d-=9){let p=proj(lane,d);ctx.fillRect(p.x-70*p.scale,p.y,140*p.scale,5*p.scale+1);}
-    ctx.fillStyle='#eceff1';ctx.fillRect(pf.x-28*pf.scale,pf.y,4,H-pf.y);ctx.fillRect(pf.x+24*pf.scale,pf.y,4,H-pf.y);
+function doJump(){
+  if(!playing||jumpDir!==0) return;
+  jumpDir=1;
+}
+function doRoll(){
+  if(!playing) return;
+  rolling=25;
+  player.classList.add('roll');
+}
+function startGame(){
+  document.getElementById('menu').style.display='none';
+  document.getElementById('over').innerText='';
+  score=0;coins=0;speed=6;lane=1;spawnTimer=0;jumpH=0;jumpDir=0;rolling=0;
+  player.style.left=lanes[1]+'px';player.style.bottom='130px';
+  document.querySelectorAll('.obs,.coin').forEach(e=>e.remove());
+  playing=true;
+  if(timer) clearInterval(timer);
+  timer=setInterval(gameLoop,30);
+  alert('GAME MULAI! Karakter harusnya jalan sekarang. Pencet ⬅️ ➡️ buat pindah!');
+}
+function spawnObs(){
+  var safe=Math.floor(Math.random()*3);
+  for(var i=0;i<3;i++){
+    if(i===safe) continue;
+    if(Math.random()<0.6){
+      var div=document.createElement('div');
+      var r=Math.random();
+      if(r<0.5){div.className='obs train';div.innerHTML='🚆<br>SUBWAY<br><small>KERETA</small>';div.dataset.type='train';}
+      else if(r<0.78){div.className='obs barrier';div.innerHTML='⚠️ LOMPAT!';div.dataset.type='barrier';}
+      else{div.className='obs overhead';div.innerHTML='⬇️ ROLL!';div.dataset.type='overhead';}
+      div.style.left=lanes[i]+'px';div.style.top='-180px';
+      document.getElementById('game').appendChild(div);
+    }
+  }
+  // koin di jalur aman
+  for(var k=0;k<4;k++){
+    var c=document.createElement('div');c.className='coin';c.innerHTML='★';
+    c.style.left=(lanes[safe]+28)+'px';c.style.top=(-160-k*50)+'px';
+    document.getElementById('game').appendChild(c);
   }
 }
-function drawPower(p){
-  let pr=proj(p.lane,p.dist);if(pr.s<0.05)return;let r=18*pr.scale+8;
-  ctx.save();ctx.translate(pr.x,pr.y-40*pr.scale);ctx.font='bold '+(r*1.8)+'px Arial';ctx.textAlign='center';ctx.fillText(p.kind==='hover'?'🛹':'🧲',0,0);ctx.restore();
-}
-function drawCoin(c){let p=proj(c.lane,c.dist);if(p.s<0.05)return;let r=15*p.scale+5;ctx.save();ctx.translate(p.x,p.y-30*p.scale);ctx.fillStyle='#ffd700';ctx.strokeStyle='#ff8f00';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold '+r+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',0,1);ctx.restore();}
-function drawObj(o){
-  let p=proj(o.lane,o.dist);if(p.s<0.02)return;let w=135*p.scale+20;
-  if(o.kind==='train'){
-    let h=180*p.scale+32;ctx.fillStyle='#b71c1c';ctx.fillRect(p.x-w/2,p.y-h,w,h);
-    ctx.fillStyle='#e53935';ctx.fillRect(p.x-w/2+6,p.y-h+6,w-12,h-12);
-    ctx.fillStyle='#e3f2fd';ctx.fillRect(p.x-w/2+10,p.y-h+18,w-20,42*p.scale+14);
-    ctx.fillStyle='#212121';ctx.font='bold '+(12*p.scale+8)+'px Arial';ctx.textAlign='center';ctx.fillText('SUBWAY',p.x,p.y-h+85*p.scale+20);
-    ctx.fillStyle='#ffeb3b';ctx.fillRect(p.x-w/2+10,p.y-h+112*p.scale+22,w-20,8);
-    ctx.fillStyle='#fff59d';ctx.beginPath();ctx.arc(p.x-w/4,p.y-8,6*p.scale+3,0,7);ctx.arc(p.x+w/4,p.y-8,6*p.scale+3,0,7);ctx.fill();
-  }else if(o.kind==='barrier'){
-    let h=55*p.scale+18;ctx.fillStyle='#fff';ctx.fillRect(p.x-w/2,p.y-h,w,h);ctx.fillStyle='#ff9800';ctx.fillRect(p.x-w/2,p.y-h,w,10);ctx.fillRect(p.x-w/2,p.y-10,w,10);
-    ctx.fillStyle='#000';ctx.font='bold '+(10*p.scale+7)+'px Arial';ctx.textAlign='center';ctx.fillText('LOMPAT!',p.x,p.y-h/2+4);
-  }else{
-    let h=62*p.scale+18;ctx.fillStyle='#1565c0';ctx.fillRect(p.x-w/2,p.y-h-42*p.scale,w,h);ctx.fillStyle='#2196f3';ctx.fillRect(p.x-w/2,p.y-h-42*p.scale,w,26);
-    ctx.fillStyle='#fff';ctx.font='bold '+(10*p.scale+7)+'px Arial';ctx.textAlign='center';ctx.fillText('ROLL! ⬇️',p.x,p.y-h-42*p.scale+18);
-    ctx.fillStyle='#0d47a1';ctx.fillRect(p.x-w/2+8,p.y-h-42*p.scale+h,8,60);ctx.fillRect(p.x+w/2-16,p.y-h-42*p.scale+h,8,60);
-  }
-}
-function drawPlayer(){
-  player.px+=(player.lane-player.px)*0.2;
-  let baseY=H-155, x=CX+(player.px-1)*118, runOff=Math.sin(player.run)*7, y=baseY-player.jump*3;
-  if(shake>0){x+=(Math.random()-0.5)*6;shake--;}
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,baseY+52,34,8,0,7);ctx.fill();
-  // POLISI NGEJAR - kaya asli
-  let px2=x-55, py2=baseY+18;
-  ctx.fillStyle='#0d47a1';ctx.fillRect(px2-16,py2-15,32,40);ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.arc(px2,py2-28,14,0,7);ctx.fill();ctx.fillStyle='#000';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillText('👮',px2,py2-22);
-  if(player.rolling>0){
-    ctx.fillStyle='#ff5722';ctx.beginPath();ctx.arc(x,y+22,28,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-7,y+15,7,0,7);ctx.fill();
-  }else{
-    // hoverboard
-    if(hover>0){ctx.fillStyle='#00e5ff';ctx.fillRect(x-30,y+52,60,8);ctx.fillStyle='#fff';ctx.fillRect(x-25,y+52,10,8);}
-    ctx.fillStyle='#212121';ctx.fillRect(x-18,y+32+runOff,14,26);ctx.fillRect(x+4,y+32-runOff,14,26);
-    ctx.fillStyle='#e53935';ctx.fillRect(x-22,y-5,44,42);
-    ctx.fillStyle='#2196f3';ctx.fillRect(x-22,y+28,44,10);
-    ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.arc(x,y-22,18,0,7);ctx.fill();
-    ctx.fillStyle='#1565c0';ctx.fillRect(x-20,y-38,40,14);ctx.fillRect(x-20,y-28,18,6);
-    ctx.fillStyle='#fff';ctx.fillRect(x-10,y-26,8,6);ctx.fillRect(x+2,y-26,8,6);
-    ctx.fillStyle='#ffd700';ctx.fillRect(x-32,y,10,26);
-    ctx.fillStyle='#ffcc80';ctx.fillRect(x-28,y+2,10,20);ctx.fillRect(x+18,y+2,10,20);
-  }
-  player._x=x;player._y=y;
-}
-function loop(){
-  if(!playing)return;
-  frame++;score+=0.45;distSpeed=Math.min(1.25,0.55+score/2800);
-  player.run+=0.3+distSpeed*0.2;
-  if(hover>0)hover--;if(magnet>0){magnet--;document.getElementById('power').style.display='block';}else document.getElementById('power').style.display='none';
-  if(frame%72===0)spawn();
-  if(player.vy!==0||player.jump>0){player.jump+=player.vy;player.vy+=0.9;if(player.jump<=0){player.jump=0;player.vy=0;}}
-  if(player.rolling>0)player.rolling--;
-  objs.forEach(o=>o.dist-=distSpeed*2.3);coinsArr.forEach(c=>c.dist-=distSpeed*2.3);powers.forEach(p=>p.dist-=distSpeed*2.3);
-  objs=objs.filter(o=>o.dist>-10);coinsArr=coinsArr.filter(c=>c.dist>-5);powers=powers.filter(p=>p.dist>-5);
-  // power up keambil
-  powers.forEach(p=>{if(Math.abs(p.dist-8)<7 && Math.abs(p.lane-player.lane)<0.6){p.dist=-99;if(p.kind==='hover'){hover=280;sHover();}else{magnet=380;sCoin();}}});
-  // koin - kalo magnet, ketarik
-  coinsArr.forEach(c=>{
-    let pr=proj(c.lane,c.dist);
-    if(magnet>0 && Math.abs(c.dist-20)<30){c.lane=player.lane;c.dist-=1.2;}
-    if(Math.abs(pr.x-player._x)<36 && Math.abs(c.dist-8)<7 && Math.abs(player.lane-c.lane)<0.7){c.dist=-99;coins++;sCoin();}
-  });
-  for(let o of objs){
-    if(o.dist<13 && o.dist>-2 && Math.abs(o.lane-player.lane)<0.6){
-      let hit=false;
-      if(o.kind==='train') hit=true;
-      if(o.kind==='barrier' && player.jump<18) hit=true;
-      if(o.kind==='overhead' && player.rolling<=0) hit=true;
-      if(hit){
-        if(hover>0){hover=0;shake=18;objs=objs.filter(x=>x!==o);beep(200,0.2,'square',0.12);continue;}
-        sCrash();gameOver();return;
+function gameLoop(){
+  if(!playing) return;
+  score+=0.5; speed=6+score/500; if(speed>13) speed=13;
+  document.getElementById('score').innerText=Math.floor(score);
+  document.getElementById('coins').innerText=coins;
+  document.getElementById('spd').innerText=(speed/6).toFixed(1)+'x';
+  spawnTimer++; if(spawnTimer>38){spawnObs();spawnTimer=0;}
+  // lompat
+  if(jumpDir===1){jumpH+=18; if(jumpH>110) jumpDir=-1;}
+  if(jumpDir===-1){jumpH-=18; if(jumpH<=0){jumpH=0;jumpDir=0;}}
+  player.style.bottom=(130+jumpH)+'px';
+  if(rolling>0){rolling--; if(rolling===0) player.classList.remove('roll');}
+  // gerakin obstacle
+  var all=document.querySelectorAll('.obs,.coin');
+  for(var i=0;i<all.length;i++){
+    var el=all[i];
+    var top=parseInt(el.style.top||'-100')+speed;
+    el.style.top=top+'px';
+    // makin ke bawah makin gede - biar kaya 3D
+    var scale=0.4+(top/700)*0.8; if(scale>1.15) scale=1.15; if(scale<0.4) scale=0.4;
+    el.style.transform='scale('+scale+')';
+    if(top>820){el.remove(); continue;}
+    // cek koin
+    if(el.classList.contains('coin')){
+      var px=parseInt(player.style.left||185), py=parseInt(player.style.bottom||130);
+      var cx=parseInt(el.style.left), cy=top;
+      // koin di tengah layar kira2 deket player
+      if(Math.abs(cx-(px+28))<35 && cy>520 && cy<640){coins++; el.remove();}
+      continue;
+    }
+    // cek nabrak - kalo obstacle udah di deket player (top 520-620)
+    if(top>520 && top<640){
+      var ox=parseInt(el.style.left);
+      var px2=parseInt(player.style.left||185);
+      if(Math.abs(ox-px2)<55){
+        var t=el.dataset.type;
+        var hit=false;
+        if(t==='train') hit=true;
+        if(t==='barrier' && jumpH<45) hit=true;
+        if(t==='overhead' && rolling===0) hit=true;
+        if(hit){ gameOver(); return; }
       }
     }
   }
-  ctx.clearRect(0,0,W,H);drawScene();
-  [...powers].sort((a,b)=>b.dist-a.dist).forEach(drawPower);
-  [...objs].sort((a,b)=>b.dist-a.dist).forEach(drawObj);
-  [...coinsArr].sort((a,b)=>b.dist-a.dist).forEach(drawCoin);
-  drawPlayer();
-  document.getElementById('score').textContent=Math.floor(score);
-  document.getElementById('coins').textContent=coins;
-  document.getElementById('spd').textContent=(distSpeed/0.55).toFixed(1)+'x';
-  requestAnimationFrame(loop);
 }
 function gameOver(){
-  playing=false;
+  playing=false; clearInterval(timer);
   if(Math.floor(score)>high){high=Math.floor(score);localStorage.setItem('swHigh',high);}
-  document.getElementById('high').textContent=high;document.getElementById('high2').textContent=high;
-  document.getElementById('over').style.display='block';
-  document.getElementById('over').textContent='GAME OVER! Score: '+Math.floor(score)+' • Koin: '+coins;
+  document.getElementById('high').innerText=high;
+  document.getElementById('over').innerText='GAME OVER! Score: '+Math.floor(score)+' | Koin: '+coins;
   document.getElementById('menu').style.display='flex';
-  document.getElementById('startBtn').textContent='🔄 MAIN LAGI';
+  document.getElementById('startBtn').innerText='🔄 MAIN LAGI';
 }
-document.getElementById('startBtn').onclick=()=>{document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none';reset();playing=true;loop();};
-document.getElementById('leftBtn').onclick=()=>move(-1);
-document.getElementById('rightBtn').onclick=()=>move(1);
-document.getElementById('jumpBtn').onclick=jump;
-document.getElementById('rollBtn').onclick=roll;
-document.getElementById('hoverBtn').onclick=()=>{if(playing){hover=280;sHover();}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();jump();}if(e.key==='ArrowDown')roll();});
-let sx=0,sy=0;cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-cv.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>24)move(dx>0?1:-1);else if(dy<-24)jump();else if(dy>24)roll();},{passive:true});
-drawScene();drawPlayer();
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft') move(-1);
+  if(e.key==='ArrowRight') move(1);
+  if(e.key==='ArrowUp') doJump();
+  if(e.key==='ArrowDown') doRoll();
+});
 </script>
 </body>
 </html>
