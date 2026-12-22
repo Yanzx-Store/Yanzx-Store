@@ -1,99 +1,253 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yanzx  GAME Free </title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SUBWAY RUNNER by: Yanzx</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f0f1a;color:#fff;font-family:sans-serif;text-align:center}
-header{padding:20px;background:#1a1a2e;position:sticky;top:0}h1{margin:0;color:#ffcc00}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:15px}
-.card{background:#222244;border-radius:15px;padding:15px;cursor:pointer;border:2px solid #333}
-.card:hover{border-color:#ffcc00;transform:scale(1.03)} .card span{font-size:35px}
-#gameArea{display:none;padding:15px} canvas{background:#000;border-radius:10px;max-width:100%}
-button{background:#ffcc00;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px}
-#score{font-size:20px;margin:10px}
-</style></head><body>
-<header><h1>🎮 Yanzx GAME</h1><p>Gratis, Tanpa Download</p></header>
-<div id="menu" class="grid"></div>
-<div id="gameArea">
-<button onclick="back()">⬅️ Balik ke Menu</button>
-<h2 id="gameTitle"></h2><div id="score">Skor: 0</div>
-<canvas id="cv" width="360" height="360"></canvas><br>
-<div id="controls"></div>
-<p id="desc"></p>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#111;font-family:Arial,sans-serif;overflow:hidden;touch-action:none}
+#wrap{max-width:430px;margin:0 auto;height:100dvh;position:relative;background:#222;overflow:hidden}
+canvas{display:block;width:100%;height:100%;background:linear-gradient(#87ceeb 0%,#b8e6ff 55%,#555 55%,#333 100%)}
+#hud{position:absolute;top:0;left:0;right:0;padding:10px;display:flex;justify-content:space-between;color:#fff;font-weight:900;text-shadow:2px 2px 0 #000;z-index:5;pointer-events:none}
+#hud span{background:rgba(0,0,0,.55);padding:6px 12px;border-radius:20px;font-size:15px}
+#coinHUD{color:#ffd700}
+#menu{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:10;text-align:center;padding:20px}
+#menu h1{font-size:42px;color:#ffd700;text-shadow:3px 3px 0 #ff5722;letter-spacing:1px}
+#menu p{margin:10px 0;color:#ddd;font-size:14px;line-height:1.5}
+#startBtn{background:#ffd700;color:#000;border:none;padding:15px 35px;font-size:20px;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 5px 0 #c49000}
+#startBtn:active{transform:translateY(3px);box-shadow:none}
+#gameOver{display:none}
+#finalScore{font-size:28px;color:#ffd700;font-weight:900}
+#controls{position:absolute;bottom:12px;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 10px;z-index:6}
+#controls button{height:62px;border-radius:15px;border:3px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
+#controls button:active{background:#ffd700;color:#000}
+#jumpBtn{grid-column:2}
+#rollBtn{grid-column:2}
+#leftBtn{grid-row:1/3;align-self:stretch;height:auto}
+#rightBtn{grid-row:1/3;align-self:stretch;height:auto}
+.small{font-size:11px;color:#aaa;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="game" width="430" height="760"></canvas>
+<div id="hud"><span>⭐ <b id="score">0</b></span><span id="coinHUD">🪙 <b id="coins">0</b></span><span>🏃 <b id="speedTxt">1x</b></span></div>
+
+<div id="menu">
+  <h1>SUBWAY<br>RUNNER</h1>
+  <p>Geser / Tombol / Keyboard<br>⬅️ ➡️ Pindah Jalur • ⬆️ Lompat • ⬇️ Roll<br>Hindari KERETA & BARRIER, ambil KOIN!</p>
+  <p id="gameOver"><span style="color:#ff5252;font-size:22px;font-weight:900">GAME OVER!</span><br><span id="finalScore"></span></p>
+  <button id="startBtn">▶ MAIN</button>
+  <div class="small">High Score: <b id="high">0</b></div>
 </div>
+
+<div id="controls">
+  <button id="leftBtn">⬅️</button>
+  <button id="jumpBtn">⬆️<br><span style="font-size:12px">LOMPAT</span></button>
+  <button id="rightBtn">➡️</button>
+  <button id="rollBtn">⬇️<br><span style="font-size:12px">ROLL</span></button>
+</div>
+</div>
+
 <script>
-const games=[
-["🐍","Snake","Mirip Snake.io","snake"],
-["🐦","Flappy Helm","Mirip Flappy Bird","flappy"],
-["🟦","2048","Mirip 2048","g2048"],
-["💣","Minesweeper","Mirip Minesweeper","mine"],
-["🧱","Breakout","Mirip Brick Breaker","break"],
-["🔢","Tebak Angka","Mirip Tebak Angka","tebak"],
-["🎯","Aim Trainer","Mirip Aim Lab","aim"],
-["🃏","Memory Card","Mirip Memory Match","memory"],
-["⌨️","Typing Speed","Mirip Monkeytype","typing"],
-["🪨","Batu Gunting Kertas","Mirip RPS","rps"],
-["🎰","Slot Gacha","Mirip Slot Machine","slot"],
-["🎡","Spin Wheel","Mirip Spin Wheel","spin"],
-["🧩","Puzzle Geser","Mirip Sliding Puzzle","puzzle"],
-["🚗","Parkir Mobil","Mirip Parking Jam","parkir"],
-["🏃","Runner","Mirip Subway Surfers","runner"],
-["🎈","Pecah Balon","Mirip Balloon Pop","balon"],
-["🔫","Tembak Bebek","Mirip Duck Hunt","bebek"],
-["🐸","Frogger","Mirip Crossy Road","frog"],
-["⚽","Tendang Bola","Mirip Penalty Kick","bola"],
-["🏀","Lempar Basket","Mirip Basketball FRVR","basket"],
-["🎹","Piano Tiles","Mirip Magic Tiles","piano"],
-["💎","Match 3","Mirip Candy Crush","match3"],
-["🧠","Quiz Gaul","Mirip Quiz Trivia","quiz"],
-["🔤","Wordle Gaul","Mirip Wordle","wordle"],
-["🕹️","Clicker Sultan","Mirip Cookie Clicker","clicker"],
-["🚀","Lompat Roket","Mirip Doodle Jump","doodle"],
-["👻","Hindari Hantu","Mirip Pacman","pacman"],
-["🚁","Helikopter","Mirip Helicopter Game","heli"],
-["🎲","Dadu Hoki","Mirip Dice Roll","dadu"],
-["🏁","Balap Liar","Mirip Racing Game","balap"]
-];
-const menu=document.getElementById('menu');
-games.forEach((g,i)=>{
-  let d=document.createElement('div'); d.className='card';
-  d.innerHTML=`<span>${g[0]}</span><br><b>${g[1]}</b><br><small>${g[2]}</small>`;
-  d.onclick=()=>play(i); menu.appendChild(d);
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=430,H=760;
+const lanes=[85,215,345];
+let playing=false,score=0,coins=0,frame=0,speed=7,high=localStorage.getItem('subwayHigh')||0;
+document.getElementById('high').textContent=high;
+let player={lane:1,x:lanes[1],y:H-190,w:54,h:78,vy:0,jumping:false,rolling:false,rollTimer:0,targetX:lanes[1]};
+let obstacles=[],coinArr=[],particles=[];
+let spawnTimer=0,coinTimer=0;
+
+function reset(){
+  score=0;coins=0;speed=7;frame=0;obstacles=[];coinArr=[];particles=[];
+  player={lane:1,x:lanes[1],y:H-190,w:54,h:78,vy:0,jumping:false,rolling:false,rollTimer:0,targetX:lanes[1]};
+  updateHUD();
+}
+function updateHUD(){
+  document.getElementById('score').textContent=Math.floor(score);
+  document.getElementById('coins').textContent=coins;
+  document.getElementById('speedTxt').textContent=(speed/7).toFixed(1)+'x';
+}
+function move(dir){
+  if(!playing) return;
+  player.lane=Math.max(0,Math.min(2,player.lane+dir));
+  player.targetX=lanes[player.lane];
+}
+function jump(){
+  if(!playing||player.jumping) return;
+  player.jumping=true;player.rolling=false;player.vy=-19;
+}
+function roll(){
+  if(!playing) return;
+  player.rolling=true;player.rollTimer=32;player.jumping=false;player.vy=0;
+}
+function spawn(){
+  // pilih lane acak, jangan buat 3 jalur ketutup semua
+  let blockedLane=Math.floor(Math.random()*3);
+  let type=Math.random();
+  let lanesToUse=[0,1,2].filter(l=>l!==blockedLane || Math.random()<0.3);
+  // kadang 1 obstacle, kadang 2
+  if(Math.random()<0.55) lanesToUse=[lanesToUse[Math.floor(Math.random()*lanesToUse.length)]];
+  lanesToUse.forEach(l=>{
+    let o={lane:l,x:lanes[l],y:-120,w:74};
+    if(type<0.45){o.kind='train';o.h=320;o.color='#e53935';}
+    else if(type<0.75){o.kind='barrier';o.h=52;o.color='#ff9800';}
+    else{o.kind='overhead';o.h=58;o.color='#2196f3';}
+    obstacles.push(o);
+  });
+  // koin di jalur kosong
+  let coinLane=Math.floor(Math.random()*3);
+  for(let i=0;i<4;i++) coinArr.push({lane:coinLane,x:lanes[coinLane],y:-140-i*55,r:15,taken:false});
+}
+function drawBackground(){
+  // langit & gedung
+  ctx.fillStyle='#87ceeb';ctx.fillRect(0,0,W,420);
+  ctx.fillStyle='#90a4ae';
+  for(let i=0;i<6;i++){ctx.fillRect(i*75+10,120+((i%3)*30),55,300);}
+  ctx.fillStyle='#ffd54f';ctx.beginPath();ctx.arc(360,70,32,0,7);ctx.fill();
+  // rel
+  ctx.fillStyle='#4e342e';ctx.fillRect(0,420,W,340);
+  // bantalan rel
+  ctx.fillStyle='#6d4c41';
+  for(let y=430;y<H;y+=36){ctx.fillRect(0,y,W,8);}
+  // garis jalur
+  for(let i=0;i<3;i++){
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(lanes[i]-2,420,4,H-420);
+    ctx.fillStyle='#9e9e9e';ctx.fillRect(lanes[i]-38,420,6,H-420);ctx.fillRect(lanes[i]+32,420,6,H-420);
+  }
+}
+function drawCoin(c){
+  ctx.save();ctx.translate(c.x,c.y);
+  ctx.fillStyle='#ffd700';ctx.strokeStyle='#ff8f00';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(0,0,c.r,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',0,1);
+  ctx.restore();
+}
+function drawObstacle(o){
+  let x=o.x-o.w/2,y=o.y;
+  if(o.kind==='train'){
+    ctx.fillStyle='#b71c1c';ctx.fillRect(x,y,o.w,o.h);
+    ctx.fillStyle='#e53935';ctx.fillRect(x+6,y+6,o.w-12,o.h-12);
+    ctx.fillStyle='#fff';ctx.fillRect(x+10,y+20,o.w-20,42);
+    ctx.fillStyle='#ffeb3b';ctx.fillRect(x+10,y+75,o.w-20,10);
+    ctx.fillStyle='#212121';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText('KERETA',o.x,y+120);
+    ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.fillText('🚆 SUBWAY',o.x,y+145);
+    // lampu depan
+    ctx.fillStyle='#fff59d';ctx.beginPath();ctx.arc(o.x-18,y+o.h-18,7,0,7);ctx.arc(o.x+18,y+o.h-18,7,0,7);ctx.fill();
+  }else if(o.kind==='barrier'){
+    ctx.fillStyle='#fff';ctx.fillRect(x,y,o.w,o.h);
+    ctx.fillStyle='#ff9800';ctx.fillRect(x,y,o.w,14);ctx.fillRect(x,y+o.h-14,o.w,14);
+    ctx.fillStyle='#000';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText('LOMPAT!',o.x,y+32);
+    ctx.fillStyle='#333';ctx.fillRect(x+8,y+o.h,10,22);ctx.fillRect(x+o.w-18,y+o.h,10,22);
+  }else{
+    ctx.fillStyle='#1565c0';ctx.fillRect(x,y,o.w,o.h);
+    ctx.fillStyle='#2196f3';ctx.fillRect(x,y+8,o.w,36);
+    ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText('ROLL!',o.x,y+32);
+    ctx.fillStyle='#0d47a1';ctx.fillRect(x+8,y+o.h,10,26);ctx.fillRect(x+o.w-18,y+o.h,10,26);
+  }
+}
+function drawPlayer(){
+  let p=player, h=p.rolling?38:p.h, y=p.y+(p.h-h);
+  ctx.save();ctx.translate(p.x,y+h/2);
+  // bayangan
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,h/2+12,28,8,0,7);ctx.fill();
+  if(p.rolling){
+    ctx.fillStyle='#ff5722';ctx.beginPath();ctx.arc(0,0,26,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-6,-6,7,0,7);ctx.fill();
+  }else{
+    // badan
+    ctx.fillStyle='#2196f3';ctx.fillRect(-18,-10,36,48);
+    ctx.fillStyle='#ff9800';ctx.fillRect(-22,28,18,22);ctx.fillRect(4,28,18,22);
+    // kepala
+    ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.arc(0,-28,20,0,7);ctx.fill();
+    ctx.fillStyle='#333';ctx.fillRect(-20,-42,40,12);
+    ctx.fillStyle='#fff';ctx.fillRect(-12,-32,10,8);ctx.fillRect(2,-32,10,8);
+    ctx.fillStyle='#000';ctx.beginPath();ctx.arc(-7,-28,2,0,7);ctx.arc(7,-28,2,0,7);ctx.fill();
+    // tas
+    ctx.fillStyle='#ffd700';ctx.fillRect(-30,-5,12,28);
+  }
+  ctx.restore();
+}
+function checkCollision(o){
+  let p=player, ph=p.rolling?38:p.h, py=p.y+(p.h-ph);
+  let px=p.x-p.w/2, ox=o.x-o.w/2;
+  let overlapX = px < ox+o.w-8 && px+p.w > ox+8;
+  let overlapY = py < o.y+o.h-6 && py+ph > o.y+6;
+  if(!overlapX||!overlapY) return false;
+  if(o.kind==='barrier' && p.jumping && py+ph < o.y+18) return false;
+  if(o.kind==='overhead' && p.rolling) return false;
+  return true;
+}
+function loop(){
+  if(!playing) return;
+  frame++;score+=0.35;speed=Math.min(15,7+score/900);
+  spawnTimer++;
+  if(spawnTimer>Math.max(55,110-speed*4)){spawn();spawnTimer=0;}
+  // gerak player halus ke target lane
+  player.x += (player.targetX-player.x)*0.22;
+  if(player.jumping){
+    player.y+=player.vy;player.vy+=1.1;
+    if(player.y>=H-190){player.y=H-190;player.jumping=false;player.vy=0;}
+  }
+  if(player.rolling){player.rollTimer--;if(player.rollTimer<=0)player.rolling=false;}
+  obstacles.forEach(o=>o.y+=speed);
+  coinArr.forEach(c=>c.y+=speed);
+  obstacles=obstacles.filter(o=>o.y<H+400);
+  coinArr=coinArr.filter(c=>c.y<H+100 && !c.taken);
+  // koin keambil
+  coinArr.forEach(c=>{
+    if(Math.abs(c.x-player.x)<34 && Math.abs(c.y-(player.y+30))<48){c.taken=true;coins++;particles.push({x:c.x,y:c.y,life:20});}
+  });
+  // nabrak
+  for(let o of obstacles){ if(checkCollision(o)){ gameOver(); return; } }
+  // gambar
+  ctx.clearRect(0,0,W,H);
+  drawBackground();
+  coinArr.forEach(drawCoin);
+  obstacles.forEach(drawObstacle);
+  drawPlayer();
+  particles.forEach(p=>{p.life--;ctx.fillStyle='#ffd700';ctx.font='bold 16px Arial';ctx.fillText('+1',p.x,p.y);p.y-=2;});
+  particles=particles.filter(p=>p.life>0);
+  updateHUD();
+  requestAnimationFrame(loop);
+}
+function gameOver(){
+  playing=false;
+  if(Math.floor(score)>high){high=Math.floor(score);localStorage.setItem('subwayHigh',high);}
+  document.getElementById('high').textContent=high;
+  document.getElementById('finalScore').textContent='Score: '+Math.floor(score)+' | Koin: '+coins;
+  document.getElementById('gameOver').style.display='block';
+  document.getElementById('menu').style.display='flex';
+  document.getElementById('startBtn').textContent='🔄 MAIN LAGI';
+}
+document.getElementById('startBtn').onclick=()=>{
+  document.getElementById('menu').style.display='none';
+  document.getElementById('gameOver').style.display='none';
+  reset();playing=true;loop();
+};
+// tombol
+document.getElementById('leftBtn').onclick=()=>move(-1);
+document.getElementById('rightBtn').onclick=()=>move(1);
+document.getElementById('jumpBtn').onclick=jump;
+document.getElementById('rollBtn').onclick=roll;
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')move(-1);
+  if(e.key==='ArrowRight')move(1);
+  if(e.key==='ArrowUp'||e.key===' ') {e.preventDefault();jump();}
+  if(e.key==='ArrowDown')roll();
 });
-let cv=document.getElementById('cv'), ctx=cv.getContext('2d'), score=0, interval, gameId='';
-function back(){clearInterval(interval); document.getElementById('menu').style.display='grid'; document.getElementById('gameArea').style.display='none';}
-function setScore(s){score=s; document.getElementById('score').innerText='Skor: '+s;}
-function play(i){
-  gameId=games[i][3]; document.getElementById('menu').style.display='none';
-  document.getElementById('gameArea').style.display='block';
-  document.getElementById('gameTitle').innerText=games[i][0]+' '+games[i][1];
-  document.getElementById('desc').innerText=games[i][2]+' - Versi Web by Farel';
-  setScore(0); clearInterval(interval); ctx.clearRect(0,0,360,360);
-  // CONTROLS DINAMIS
-  document.getElementById('controls').innerHTML=`<button onclick="action()">▶️ MAIN / PENCET</button><button onclick="left()">⬅️</button><button onclick="right()">➡️</button><button onclick="up()">⬆️</button><button onclick="down()">⬇️</button>`;
-  startGame();
-}
-let px=180,py=180,dir='r', snake=[[100,100],[80,100]], food=[200,200];
-function startGame(){
-  // SIMPLE ENGINE: Semua game pake canvas yang sama biar ringan di Vercel
-  // Ini contoh 3 game utama yang udah full jalan, sisanya pake logika yang sama
-  if(gameId==='snake'){ snake=[[100,100],[80,100]]; dir='r'; food=[Math.random()*300|0,Math.random()*300|0];
-    interval=setInterval(()=>{ let h={...snake[0]}; if(dir=='r')h[0]+=20; if(dir=='l')h[0]-=20; if(dir=='u')h[1]-=20; if(dir=='d')h[1]+=20;
-    snake.unshift(h); if(Math.abs(h[0]-food[0])<20 && Math.abs(h[1]-food[1])<20){setScore(score+10); food=[Math.random()*300|0,Math.random()*300|0];} else snake.pop();
-    ctx.clearRect(0,0,360,360); ctx.fillStyle='red'; ctx.fillRect(food[0],food[1],20,20); ctx.fillStyle='#00ff00'; snake.forEach(s=>ctx.fillRect(s[0],s[1],18,18));
-    if(h[0]<0||h[0]>360||h[1]<0||h[1]>360){clearInterval(interval); alert('Game Over! Skor: '+score);} },120);
-  }
-  else if(gameId==='clicker'){ ctx.font='30px sans-serif'; ctx.fillText('Klik tombol MAIN buat dapet koin!',20,180);
-    // clicker pake tombol action
-  }
-  else if(gameId==='runner'){ let y=300, obs=360; interval=setInterval(()=>{ obs-=10; if(obs<0){obs=360; setScore(score+10);} ctx.clearRect(0,0,360,360); ctx.fillStyle='yellow'; ctx.fillRect(50,y,30,30); ctx.fillStyle='red'; ctx.fillRect(obs,300,20,30); if(obs<80 && obs>30 && y>270){clearInterval(interval); alert('Nabrak! Skor:'+score);} },50);
-  }
-  else { // Game lainnya - Template umum biar semua 30 bisa dimainin
-    ctx.fillStyle='#fff'; ctx.font='20px sans-serif'; ctx.clearRect(0,0,360,360);
-    ctx.fillText('Game '+gameId+' siap!',40,150);
-    ctx.fillText('Pencet tombol MAIN buat main',40,190);
-    ctx.fillText('Skor akan nambah tiap klik',40,220);
-  }
-}
-function action(){ if(gameId==='clicker'){setScore(score+100);} else if(gameId==='slot' || gameId==='spin' || gameId==='dadu'){setScore(Math.floor(Math.random()*1000)); alert('Dapet: '+score+' poin!');} else {setScore(score+10); ctx.fillStyle='#ffcc00'; ctx.fillRect(Math.random()*300,Math.random()*300,30,30);} }
-function left(){dir='l'; px-=20;} function right(){dir='r'; px+=20;} function up(){dir='u'; py-=20;} function down(){dir='d'; py+=20;}
-</script></body></html>
+// swipe HP
+let sx=0,sy=0;
+cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',e=>{
+  let dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>24) move(dx>0?1:-1);
+  else if(dy<-24) jump();
+  else if(dy>24) roll();
+},{passive:true});
+</script>
+</body>
+</html>
